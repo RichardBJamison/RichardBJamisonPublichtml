@@ -50,3 +50,10 @@
 ### Last material update
 
 - `2026-07-03` — `CODEX` — created project handoff, disabled the music-page discography accordion, pushed `43f1aed`, and verified live GitHub Pages output
+
+### 2026-11-27 — REEVE (Claude), Richard approved ("make those changes perm")
+- Live on GitHub Pages: commits 09581c6 (homepage), 8cd137d (bio), 9d3e88f (portfolio), 363fb77 (bio address).
+- Homepage: original video + baked signature/sign kept. The painted words are SVG links in video pixels; a 192-frame TRACK array follows the sign's sway; warm hover glow; Veo strip trimmed (stage 1280x664); same sign on phones (old mobile text menu removed).
+- Biography: Keyholder Sites (2026 – Present) is the active founder role, with Reservation Relief, Open Source Barware, Open Source Food Trucking under it. Impulse by Design / Resonant closed out 2011 – 2026. osfoodtrucking.com address held back until it has images.
+- Portfolio: Keyholder Sites and Reservation Relief cards first (img/keyholder-card.jpg, img/rr-card.jpg); nav order updated.
+- Lab synced to the repo. Repo is the deploy source.
