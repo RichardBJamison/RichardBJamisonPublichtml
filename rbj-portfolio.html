@@ -1000,6 +1000,29 @@
         .ohm-showcase.osbw h2 .sub { color: var(--osbw-brass); }
         .ohm-showcase.osbw:hover { border-color: rgba(205, 127, 50, 0.42); }
 
+        .ohm-showcase.keyholder { border-color: rgba(31, 247, 242, 0.22); }
+        .ohm-showcase.keyholder .ohm-bg {
+            background:
+                linear-gradient(100deg, rgba(8, 8, 10, 0.96) 0%, rgba(8, 8, 10, 0.82) 42%, rgba(8, 8, 10, 0.15) 100%),
+                url('img/keyholder-card.jpg') right center / cover no-repeat;
+        }
+        .ohm-showcase.keyholder .ohm-eyebrow,
+        .ohm-showcase.keyholder .ohm-cta-hint { color: #1FF7F2; }
+        .ohm-showcase.keyholder h2 .sub { color: #f0703a; }
+        .ohm-showcase.keyholder:hover { border-color: rgba(31, 247, 242, 0.45); }
+
+        .ohm-showcase.rr { border-color: rgba(255, 150, 60, 0.22); }
+        .ohm-showcase.rr .ohm-bg {
+            background:
+                linear-gradient(100deg, rgba(9, 9, 12, 0.95) 0%, rgba(9, 9, 12, 0.78) 42%, rgba(9, 9, 12, 0.2) 100%),
+                url('img/rr-card.jpg') 70% center / cover no-repeat;
+        }
+        .ohm-showcase.rr .ohm-eyebrow,
+        .ohm-showcase.rr .ohm-cta-hint { color: #ff9a4a; }
+        .ohm-showcase.rr h2 .sub { color: #ffbf7a; }
+        .ohm-showcase.rr:hover { border-color: rgba(255, 150, 60, 0.45); }
+        .ohm-showcase.keyholder .ohm-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 0.85rem; color: rgba(255,255,255,0.72); }
+
         .ohm-desc {
             font-size: 0.96rem;
             font-weight: 300;
@@ -1407,7 +1430,9 @@
         <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-menu').classList.toggle('open')">Menu</button>
 
         <ul class="nav-menu">
-            <li><a href="#ohm" class="active" data-nav>Ohm Lounge</a></li>
+            <li><a href="#keyholder" class="active" data-nav>Keyholder Sites</a></li>
+            <li><a href="#rr" data-nav>Reservation Relief</a></li>
+            <li><a href="#ohm" data-nav>Ohm Lounge</a></li>
             <li><a href="#ovlp" data-nav>Ohio Valley Land Partners</a></li>
             <li><a href="#osbw" data-nav>Open Source Barware</a></li>
             <li><a href="#projects" data-nav>Projects</a></li>
@@ -1417,6 +1442,54 @@
     </nav>
 
     <main class="projects">
+
+        <!-- KEYHOLDER SITES — active company -->
+        <a href="https://keyholdersites.com" class="ohm-showcase keyholder" id="keyholder" target="_blank" rel="noopener">
+            <div class="ohm-bg" aria-hidden="true"></div>
+            <div class="ohm-glow" aria-hidden="true"></div>
+            <div class="ohm-inner">
+                <div class="ohm-content">
+                    <p class="ohm-eyebrow">Founder · Websites · Business Systems · AI</p>
+                    <h2>
+                        Keyholder Sites
+                        <span class="sub">Stop renting your business. Keep the keys.</span>
+                    </h2>
+                    <p class="ohm-desc">
+                        Websites and business systems small businesses actually own: their domain,
+                        their files, their data and their keys. One-time build, optional monthly help.
+                        Every client gets a Nexus control panel and a trained AI assistant. Home of
+                        Reservation Relief, Open Source Barware and Open Source Food Trucking.
+                    </p>
+                    <ul class="ohm-links">
+                        <li>TB3 Bar &amp; Grill</li>
+                        <li>HOA Thrive</li>
+                        <li>Revolution 305</li>
+                        <li>BR Rapid Roadside</li>
+                    </ul>
+                    <span class="ohm-cta-hint">Visit keyholdersites.com →</span>
+                </div>
+            </div>
+        </a>
+
+        <!-- RESERVATION RELIEF -->
+        <a href="https://www.reservationrelief.com" class="ohm-showcase rr" id="rr" target="_blank" rel="noopener">
+            <div class="ohm-bg" aria-hidden="true"></div>
+            <div class="ohm-glow" aria-hidden="true"></div>
+            <div class="ohm-inner">
+                <div class="ohm-content">
+                    <p class="ohm-eyebrow">Restaurants · Reservations · AI Host</p>
+                    <h2>
+                        Reservation Relief
+                        <span class="sub">Your restaurant. Your guests. Your reservations.</span>
+                    </h2>
+                    <p class="ohm-desc">
+                        A reservation system and AI host that live on the restaurant's own website,
+                        with the restaurant's own customer database. Installed for a one-time fee.
+                    </p>
+                    <span class="ohm-cta-hint">Visit reservationrelief.com →</span>
+                </div>
+            </div>
+        </a>
 
         <!-- OHM LOUNGE — entire card links to detail page -->
         <a href="ohm-lounge.html" class="ohm-showcase" id="ohm">
