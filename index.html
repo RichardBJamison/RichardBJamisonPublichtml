@@ -18,146 +18,62 @@
     </script>
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
 
-    html, body {
-      width: 100%; height: 100%;
-      background: #000;
+    /* Stage = the video's own proportions (1280x664, Veo strip trimmed), covering the screen.
+       The sign links are placed in video pixels, so they stay on the painted words at any size. */
+    .stage {
+      position: fixed; top: 50%; left: var(--fx, 12%);
+      width: max(100vw, calc(100vh * 1280 / 664));
+      height: max(100vh, calc(100vw * 664 / 1280));
+      transform: translate(calc(-1 * var(--fx, 12%)), -50%);
       overflow: hidden;
     }
+    @media (max-aspect-ratio: 1/1) { .stage { --fx: 56%; } }
+    #bg-video { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% * 720 / 664); object-fit: fill; display: block; }
+    .stage svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-    /* ── Full-screen background video ── */
-    #bg-video {
-      position: fixed;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -44%);
-      min-width: 100vw;
-      min-height: 100vh;
-      width: auto; height: auto;
-      object-fit: cover;
-      z-index: 1;
-      clip-path: inset(0 0 5% 0);
-    }
+    .word { cursor: pointer; }
+    .word:focus { outline: none; }
+    .word .hit { fill: transparent; }
+    .word .light { opacity: 0; transition: opacity .35s ease; mix-blend-mode: screen; pointer-events: none; }
+    .word:hover .light, .word:focus-visible .light { opacity: 1; }
+    .word:focus-visible .hit { stroke: rgba(255,196,110,.7); stroke-width: 1.5; stroke-dasharray: 3 3; }
 
-    /* ── Sign link hotspots ── */
-    /*
-      Positioned over the three words on the hanging sign.
-      Sign is center-left of the image, roughly 33–55% from left, 35–62% from top.
-      Adjust top/left if any word is slightly off.
-    */
-    #sign-links {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .sign-link {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: all;
-      cursor: pointer;
-      text-decoration: none;
-
-      width: 10vw;
-      min-width: 80px;
-      height: 5vh;
-      min-height: 24px;
-
-      background: rgba(255, 255, 255, 0);
-      border-radius: 4px;
-      transition: background 0.2s, box-shadow 0.2s;
-
-      font-family: Georgia, serif;
-      font-size: clamp(0.8rem, 1.3vw, 1.1rem);
-      color: rgba(255, 255, 255, 0);
-      letter-spacing: 0.05em;
-    }
-
-    .sign-link:hover {
-      background: transparent;
-      box-shadow: none;
-      color: rgba(255, 255, 255, 0);
-    }
-
-    #link-bio {
-      top: 52%;
-      left: 56%;
-      transform: translate(-50%, -50%);
-    }
-    #link-portfolio {
-      top: 58%;
-      left: 56%;
-      transform: translate(-50%, -50%);
-    }
-    #link-music {
-      top: 64%;
-      left: 56%;
-      transform: translate(-50%, -50%);
-    }
-
-    /* ── Fade-out transition ── */
-    #fade {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 20;
-      transition: opacity 0.6s ease;
-    }
+    #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .6s ease; z-index: 20; }
     #fade.active { opacity: 1; }
-
-    /* ── Mobile nav overlay ── */
-    #mobile-nav {
-      display: none;
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 10;
-      padding: 3rem 2rem 4rem;
-      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 70%, transparent 100%);
-    }
-    #mobile-nav a {
-      display: block;
-      text-align: center;
-      font-family: Georgia, serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.9);
-      text-decoration: none;
-      padding: 1rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-    }
-    #mobile-nav a:last-child { border-bottom: none; }
-    #mobile-nav a:active { color: #c8a96e; }
-
-    @media (max-width: 768px) {
-      #sign-links { display: none; }
-      #mobile-nav { display: block; }
-      #bg-video { object-position: 60% center; }
-    }
   </style>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "496216787daf4727864876b92cbd531a"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
 
-  <video id="bg-video" autoplay muted playsinline loop preload="auto" poster="img/home-bg.png">
-    <source src="video/home.mp4" type="video/mp4">
-  </video>
-
-  <div id="sign-links">
-    <a class="sign-link" id="link-bio"       href="marketing.html">Biography</a>
-    <a class="sign-link" id="link-portfolio" href="rbj-portfolio.html">Portfolio</a>
-    <a class="sign-link" id="link-music"     href="music.html">Music</a>
-  </div>
-
-  <!-- Mobile navigation overlay -->
-  <div id="mobile-nav">
-    <a href="marketing.html">Biography</a>
-    <a href="rbj-portfolio.html">Portfolio</a>
-    <a href="music.html">Music</a>
+  <div class="stage">
+    <video id="bg-video" autoplay muted playsinline loop preload="auto" poster="img/home-bg.png" aria-hidden="true">
+      <source src="video/home.mp4" type="video/mp4">
+    </video>
+    <svg viewBox="0 0 1280 664" preserveAspectRatio="none">
+      <defs>
+        <radialGradient id="warm">
+          <stop offset="0" stop-color="rgb(255,196,110)" stop-opacity=".55"/>
+          <stop offset=".55" stop-color="rgb(255,170,80)" stop-opacity=".18"/>
+          <stop offset="1" stop-color="rgb(255,170,80)" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="sign">
+        <a class="word" href="marketing.html" aria-label="Biography">
+          <ellipse class="light" cx="719" cy="333" rx="96" ry="24" fill="url(#warm)"/>
+          <rect class="hit" x="636" y="315" width="166" height="36" rx="4"/>
+        </a>
+        <a class="word" href="rbj-portfolio.html" aria-label="Portfolio">
+          <ellipse class="light" cx="719" cy="371" rx="96" ry="24" fill="url(#warm)"/>
+          <rect class="hit" x="636" y="353" width="166" height="36" rx="4"/>
+        </a>
+        <a class="word" href="music.html" aria-label="Music">
+          <ellipse class="light" cx="719" cy="407" rx="96" ry="24" fill="url(#warm)"/>
+          <rect class="hit" x="636" y="389" width="166" height="36" rx="4"/>
+        </a>
+      </g>
+    </svg>
   </div>
 
   <div id="fade"></div>
@@ -165,12 +81,13 @@
   <script>
     const fade  = document.getElementById('fade');
     const video = document.getElementById('bg-video');
+    const sign  = document.getElementById('sign');
 
     video.addEventListener('loadedmetadata', () => { video.playbackRate = 0.44; });
     video.addEventListener('play', () => { video.playbackRate = 0.44; });
 
-    // All nav links — fade to black and navigate
-    document.querySelectorAll('.sign-link, #mobile-nav a').forEach(link => {
+    // Sign links — fade to black and navigate
+    document.querySelectorAll('.word').forEach(link => {
       link.addEventListener('click', e => {
         e.preventDefault();
         const dest = link.getAttribute('href');
@@ -178,6 +95,17 @@
         setTimeout(() => { window.location.href = dest; }, 650);
       });
     });
+
+    // Restore the page if the browser brings it back from cache via Back
+    window.addEventListener('pageshow', () => fade.classList.remove('active'));
+
+    // The painted sign swings a few pixels; this is its horizontal offset on each of the video's 192 frames
+    const TRACK = [1,1,2,2,2,1,1,1,1,0,0,-1,-1,-2,-2,-3,-3,-3,-4,-4,-4,-4,-4,-4,-4,-4,-3,-3,-2,-2,-1,-1,0,0,0,0,1,1,1,0,0,0,-1,-1,-2,-2,-3,-3,-3,-3,-3,-2,-2,-1,0,0,1,2,3,3,4,4,5,5,5,5,5,4,4,3,3,2,1,1,0,-1,-1,-2,-2,-3,-3,-3,-3,-3,-3,-3,-3,-2,-2,-1,-1,0,0,1,2,2,3,3,4,4,4,4,4,4,3,3,2,2,1,1,0,0,-1,-1,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-1,-1,0,0,1,1,2,2,2,2,3,3,3,2,2,2,1,1,1,0,0,0,-1,-1,-1,-1,-1,-1,-1,-1,-1,0,0,1,1,2,3,3,4,4,5,5,6,6,6,6,6,6,6,5,5,4,4,3,3,2,1,1,0,0,0,-1,-1,-1,-1,-1,-1,0];
+    (function follow() {
+      const f = Math.floor(video.currentTime * 24) % TRACK.length;
+      sign.setAttribute('transform', 'translate(' + TRACK[f] + ' 0)');
+      requestAnimationFrame(follow);
+    })();
   </script>
 
 </body>
