@@ -40,6 +40,16 @@
     .word:hover .light, .word:focus-visible .light { opacity: 1; }
     .word:focus-visible .hit { stroke: rgba(255,196,110,.7); stroke-width: 1.5; stroke-dasharray: 3 3; }
 
+    /* Phones crop the video around the sign, which cuts off the painted signature; show the logo file instead */
+    .phone-logo { display: none; }
+    @media (max-aspect-ratio: 1/1) {
+      .phone-logo { display: block; position: fixed; z-index: 5; left: 50%; transform: translateX(-50%);
+        top: calc(env(safe-area-inset-top, 0px) + 4vh); width: min(78vw, 360px); height: auto;
+        filter: drop-shadow(0 2px 10px rgba(0,0,0,.55)); pointer-events: none; }
+      body::after { content: ""; position: fixed; inset: 0 0 auto; height: 28vh; z-index: 4; pointer-events: none;
+        background: linear-gradient(180deg, rgba(8,14,16,.62) 0%, rgba(8,14,16,.28) 55%, rgba(8,14,16,0) 100%); }
+    }
+
     #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .6s ease; z-index: 20; }
     #fade.active { opacity: 1; }
   </style>
@@ -75,6 +85,8 @@
       </g>
     </svg>
   </div>
+
+  <img class="phone-logo" src="img/Richad-logo3.png" alt="Richard B. Jamison">
 
   <div id="fade"></div>
 

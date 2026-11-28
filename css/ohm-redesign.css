@@ -729,3 +729,7 @@ button { font-family: inherit; }
   .lb-next { right: 0.8rem; }
   .press-grid { grid-template-columns: 1fr; gap: 4.8rem; max-width: 52rem; margin: 0 auto; }
 }
+
+/* Phones: keep the big OHM watermark from widening the page */
+html { overflow-x: hidden; }
+.overview { overflow: hidden; }
